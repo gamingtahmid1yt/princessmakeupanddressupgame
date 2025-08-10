@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Princess Makeup & Dress Up 2025</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #ffebf3;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Main Menu Styles */
+        .main-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffcce6, #ff99cc, #ff66b3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.5s ease;
+        }
+
+        .main-menu.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2rem;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(to right, #ff0066, #ff6699);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #ff66b3, #ff3399);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-btn:active {
+            transform: translateY(1px);
+        }
+
+        .palace-bg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.2" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+            z-index: -1;
+        }
+
+        /* Game Container */
+        .game-container {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            min-height: 100vh;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ffebf3, #ffcce6);
+        }
+
+        .game-container.active {
+            display: flex;
+        }
+
+        /* Character Selection */
+        .character-selection {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .character-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            overflow-x: auto;
+            padding: 0.5rem;
+            width: 100%;
+        }
+
+        .character-option {
+            width: 80px;
+            height: 120px;
+            border-radius: 10px;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .character-option img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .character-option.selected {
+            border: 3px solid #ff3399;
+            transform: scale(1.05);
+        }
+
+        /* Customization Options */
+        .customization-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            overflow-x: auto;
+            padding: 0.5rem;
+        }
+
+        .customization-btn {
+            padding: 0.5rem 1rem;
+            background-color: #ff66b3;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .customization-btn.active {
+            background-color: #ff0066;
+            font-weight: bold;
+        }
+
+        /* Character Display */
+        .character-display {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .character-base {
+            position: absolute;
+            width: 200px;
+            height: 300px;
+            z-index: 1;
+        }
+
+        .character-layer {
+            position: absolute;
+            width: 200px;
+            height: 300px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Item Selection */
+        .item-selection {
+            background-color: white;
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-category-title {
+            font-size: 1.2rem;
+            color: #ff0066;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .item {
+            width: 70px;
+            height: 70px;
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .item img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .item:hover {
+            transform: scale(1.05);
+        }
+
+        .item.selected {
+            border: 2px solid #ff3399;
+            background-color: #ffe6f2;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #66ff99, #33cc66);
+            color: white;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #ff6666, #cc3333);
+            color: white;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #6666ff, #3333cc);
+            color: white;
+        }
+
+        /* Settings Modal */
+        .settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .settings-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .settings-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .settings-title {
+            font-size: 1.5rem;
+            color: #ff0066;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .setting-option {
+            margin-bottom: 1rem;
+        }
+
+        .setting-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .setting-control {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .close-settings {
+            background-color: #ff0066;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        /* Responsive Adjustments */
+        @media (min-width: 768px) {
+            .title {
+                font-size: 3.5rem;
+            }
+
+            .menu-buttons {
+                max-width: 400px;
+            }
+
+            .menu-btn {
+                padding: 1.2rem;
+                font-size: 1.5rem;
+            }
+
+            .character-display {
+                height: 400px;
+            }
+
+            .character-base, .character-layer {
+                width: 250px;
+                height: 400px;
+            }
+
+            .item-grid {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            }
+
+            .item {
+                width: 90px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Menu -->
+    <div class="main-menu" id="mainMenu">
+        <div class="palace-bg"></div>
+        <h1 class="title">Princess Makeup & Dress Up 2025</h1>
+        <div class="menu-buttons">
+            <button class="menu-btn" id="playBtn">Play</button>
+            <button class="menu-btn" id="makeupBtn">Makeup Studio</button>
+            <button class="menu-btn" id="wardrobeBtn">Wardrobe</button>
+            <button class="menu-btn" id="settingsBtn">Settings</button>
+            <button class="menu-btn" id="exitBtn">Exit</button>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="game-container" id="gameContainer">
+        <!-- Character Selection -->
+        <div class="character-selection">
+            <h2>Choose Your Princess</h2>
+            <div class="character-options" id="characterOptions">
+                <!-- Character options will be added by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Customization Tabs -->
+        <div class="customization-options">
+            <button class="customization-btn active" data-category="skin">Skin Tone</button>
+            <button class="customization-btn" data-category="hair">Hair Style</button>
+            <button class="customization-btn" data-category="dress">Dresses</button>
+            <button class="customization-btn" data-category="accessories">Accessories</button>
+            <button class="customization-btn" data-category="makeup">Makeup</button>
+        </div>
+
+        <!-- Character Display -->
+        <div class="character-display">
+            <img class="character-base" id="characterBase" src="" alt="Princess Base">
+            <img class="character-layer" id="characterHair" src="" alt="Hair Style">
+            <img class="character-layer" id="characterDress" src="" alt="Dress">
+            <img class="character-layer" id="characterAccessories" src="" alt="Accessories">
+            <img class="character-layer" id="characterMakeup" src="" alt="Makeup">
+        </div>
+
+        <!-- Item Selection -->
+        <div class="item-selection">
+            <h3 class="item-category-title" id="itemCategoryTitle">Skin Tone</h3>
+            <div class="item-grid" id="itemGrid">
+                <!-- Items will be added by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn save-btn" id="saveBtn">Save</button>
+            <button class="action-btn reset-btn" id="resetBtn">Reset</button>
+            <button class="action-btn back-btn" id="backBtn">Back</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <h2 class="settings-title">Settings</h2>
+            <div class="setting-option">
+                <label class="setting-label">Music Volume</label>
+                <input type="range" class="setting-control" id="musicVolume" min="0" max="1" step="0.1" value="0.5">
+            </div>
+            <div class="setting-option">
+                <label class="setting-label">Sound Effects</label>
+                <input type="range" class="setting-control" id="sfxVolume" min="0" max="1" step="0.1" value="0.7">
+            </div>
+            <button class="close-settings" id="closeSettings">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Game Data
+        const gameData = {
+            characters: [
+                {
+                    id: 'princess1',
+                    name: 'Classic Princess',
+                    base: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><circle cx="100" cy="70" r="40" fill="%23FFDBAC"/><path d="M60,110 Q100,150 140,110" stroke="%23000" fill="none" stroke-width="2"/><path d="M80,70 Q90,60 100,70 Q110,60 120,70" stroke="%23000" fill="none" stroke-width="1"/><path d="M60,110 L60,250 Q100,300 140,250 L140,110" fill="%23FFDBAC"/></svg>',
+                    skins: [
+                        { id: 'skin1', name: 'Fair', color: '#FFDBAC' },
+                        { id: 'skin2', name: 'Medium', color: '#E5B887' },
+                        { id: 'skin3', name: 'Tan', color: '#C68642' },
+                        { id: 'skin4', name: 'Dark', color: '#8D5524' }
+                    ],
+                    hairs: [
+                        { id: 'hair1', name: 'Long Straight', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q100,0 120,30 L120,100 Q110,110 100,110 Q90,110 80,100 Z" fill="%23663300"/></svg>' },
+                        { id: 'hair2', name: 'Curly', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q90,10 110,20 Q120,40 105,50 Q125,60 115,80 Q95,90 100,110" fill="%238B4513"/></svg>' },
+                        { id: 'hair3', name: 'Braided', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q100,10 120,30 L120,80 Q110,90 100,90 Q90,90 80,80 L80,130 Q90,140 100,140 Q110,140 120,130" fill="%23A52A2A"/></svg>' },
+                        { id: 'hair4', name: 'Updo', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><circle cx="100" cy="40" r="30" fill="%23552B00"/></svg>' }
+                    ],
+                    dresses: [
+                        { id: 'dress1', name: 'Ball Gown', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M60,110 L60,150 Q100,300 140,150 L140,110" fill="%23FF3399"/></svg>' },
+                        { id: 'dress2', name: 'Summer Dress', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M60,110 L60,180 Q100,220 140,180 L140,110" fill="%2366CCFF"/></svg>' },
+                        { id: 'dress3', name: 'Royal Gown', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M60,110 L60,200 Q100,280 140,200 L140,110" fill="%239933FF"/></svg>' },
+                        { id: 'dress4', name: 'Casual', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M60,110 L60,160 Q100,180 140,160 L140,110" fill="%23FFCC00"/></svg>' }
+                    ],
+                    accessories: [
+                        { id: 'acc1', name: 'Tiara', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M70,30 L100,50 L130,30 L120,40 L100,60 L80,40 Z" fill="%23FFD700"/></svg>' },
+                        { id: 'acc2', name: 'Necklace', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><circle cx="100" cy="120" r="15" fill="%23FF69B4" stroke="%23000" stroke-width="1"/></svg>' },
+                        { id: 'acc3', name: 'Earrings', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><circle cx="75" cy="80" r="5" fill="%23FF1493"/><circle cx="125" cy="80" r="5" fill="%23FF1493"/></svg>' },
+                        { id: 'acc4', name: 'None', svg: '' }
+                    ],
+                    makeup: [
+                        { id: 'makeup1', name: 'Natural', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,85 Q90,90 100,90 Q110,90 120,85" stroke="%23FF9999" fill="none" stroke-width="2"/></svg>' },
+                        { id: 'makeup2', name: 'Glam', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,85 Q90,90 100,90 Q110,90 120,85" stroke="%23FF0066" fill="none" stroke-width="3"/><circle cx="85" cy="70" r="3" fill="%2333CCFF"/><circle cx="115" cy="70" r="3" fill="%2333CCFF"/></svg>' },
+                        { id: 'makeup3', name: 'Sparkle', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,85 Q90,90 100,90 Q110,90 120,85" stroke="%23FF99CC" fill="none" stroke-width="2"/><path d="M90,75 L95,80 L100,75 L105,80 L110,75" stroke="%23FFD700" fill="none"/></svg>' },
+                        { id: 'makeup4', name: 'None', svg: '' }
+                    ]
+                },
+                {
+                    id: 'princess2',
+                    name: 'Modern Princess',
+                    base: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><circle cx="100" cy="70" r="40" fill="%23E5B887"/><path d="M60,110 Q100,150 140,110" stroke="%23000" fill="none" stroke-width="2"/><path d="M80,70 Q90,60 100,70 Q110,60 120,70" stroke="%23000" fill="none" stroke-width="1"/><path d="M60,110 L60,250 Q100,280 140,250 L140,110" fill="%23E5B887"/></svg>',
+                    skins: [
+                        { id: 'skin1', name: 'Fair', color: '#FFDBAC' },
+                        { id: 'skin2', name: 'Medium', color: '#E5B887' },
+                        { id: 'skin3', name: 'Tan', color: '#C68642' },
+                        { id: 'skin4', name: 'Dark', color: '#8D5524' }
+                    ],
+                    hairs: [
+                        { id: 'hair1', name: 'Ponytail', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q100,10 120,30 L110,100 Q105,110 100,110 Q95,110 90,100 Z" fill="%23000000"/></svg>' },
+                        { id: 'hair2', name: 'Bob', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q100,10 120,30 L120,80 Q110,90 100,90 Q90,90 80,80 Z" fill="%23333333"/></svg>' },
+                        
