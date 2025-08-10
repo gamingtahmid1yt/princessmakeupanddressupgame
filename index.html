@@ -510,4 +510,276 @@
                     hairs: [
                         { id: 'hair1', name: 'Ponytail', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q100,10 120,30 L110,100 Q105,110 100,110 Q95,110 90,100 Z" fill="%23000000"/></svg>' },
                         { id: 'hair2', name: 'Bob', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q100,10 120,30 L120,80 Q110,90 100,90 Q90,90 80,80 Z" fill="%23333333"/></svg>' },
-                        
+                        { id: 'hair3', name: 'Waves', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q85,20 90,30 Q95,20 100,30 Q105,20 110,30 Q115,20 120,30 L120,80 Q110,90 100,90 Q90,90 80,80 Z" fill="%23555555"/></svg>' },
+                        { id: 'hair4', name: 'Short', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,30 Q100,15 120,30 L115,60 Q110,70 100,70 Q90,70 85,60 Z" fill="%23777777"/></svg>' }
+                    ],
+                    dresses: [
+                        { id: 'dress1', name: 'Evening Gown', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M60,110 L60,180 Q100,250 140,180 L140,110" fill="%233366CC"/></svg>' },
+                        { id: 'dress2', name: 'Office Dress', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M60,110 L60,160 L80,160 L80,200 Q100,220 120,200 L120,160 L140,160 L140,110" fill="%23006699"/></svg>' },
+                        { id: 'dress3', name: 'Cocktail', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M60,110 L60,150 Q100,180 140,150 L140,110" fill="%23CC0066"/></svg>' },
+                        { id: 'dress4', name: 'Casual', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M60,110 L60,140 Q100,160 140,140 L140,110" fill="%2300CC66"/></svg>' }
+                    ],
+                    accessories: [
+                        { id: 'acc1', name: 'Headband', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M70,50 L130,50 L125,60 L75,60 Z" fill="%23FF66CC"/></svg>' },
+                        { id: 'acc2', name: 'Watch', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><circle cx="100" cy="180" r="10" fill="%23FFFFFF" stroke="%23000" stroke-width="1"/></svg>' },
+                        { id: 'acc3', name: 'Bag', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M110,180 L110,200 Q105,210 100,210 Q95,210 90,200 L90,180" fill="%23FF9900"/></svg>' },
+                        { id: 'acc4', name: 'None', svg: '' }
+                    ],
+                    makeup: [
+                        { id: 'makeup1', name: 'Natural', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,85 Q90,90 100,90 Q110,90 120,85" stroke="%23FF9999" fill="none" stroke-width="2"/></svg>' },
+                        { id: 'makeup2', name: 'Bold Lips', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,85 Q90,95 100,95 Q110,95 120,85" stroke="%23CC0000" fill="none" stroke-width="3"/></svg>' },
+                        { id: 'makeup3', name: 'Smoky Eyes', svg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><path d="M80,85 Q90,90 100,90 Q110,90 120,85" stroke="%23FF99CC" fill="none" stroke-width="2"/><path d="M85,70 Q90,75 95,70" stroke="%23333" fill="none" stroke-width="2"/><path d="M105,70 Q110,75 115,70" stroke="%23333" fill="none" stroke-width="2"/></svg>' },
+                        { id: 'makeup4', name: 'None', svg: '' }
+                    ]
+                }
+            ],
+            currentCharacter: null,
+            currentCategory: 'skin',
+            selectedItems: {
+                skin: 'skin1',
+                hair: 'hair1',
+                dress: 'dress1',
+                accessories: 'acc4',
+                makeup: 'makeup1'
+            }
+        };
+
+        // DOM Elements
+        const mainMenu = document.getElementById('mainMenu');
+        const gameContainer = document.getElementById('gameContainer');
+        const characterOptions = document.getElementById('characterOptions');
+        const characterBase = document.getElementById('characterBase');
+        const characterHair = document.getElementById('characterHair');
+        const characterDress = document.getElementById('characterDress');
+        const characterAccessories = document.getElementById('characterAccessories');
+        const characterMakeup = document.getElementById('characterMakeup');
+        const itemGrid = document.getElementById('itemGrid');
+        const itemCategoryTitle = document.getElementById('itemCategoryTitle');
+        const customizationBtns = document.querySelectorAll('.customization-btn');
+        const settingsModal = document.getElementById('settingsModal');
+        const closeSettings = document.getElementById('closeSettings');
+
+        // Initialize the game
+        function initGame() {
+            // Load characters
+            gameData.characters.forEach(character => {
+                const characterOption = document.createElement('div');
+                characterOption.className = 'character-option';
+                characterOption.dataset.id = character.id;
+                
+                // Create a thumbnail for the character
+                const thumbnail = document.createElement('img');
+                thumbnail.src = character.base;
+                characterOption.appendChild(thumbnail);
+                
+                characterOption.addEventListener('click', () => selectCharacter(character.id));
+                characterOptions.appendChild(characterOption);
+            });
+
+            // Set up event listeners
+            document.getElementById('playBtn').addEventListener('click', () => {
+                mainMenu.classList.add('hidden');
+                gameContainer.classList.add('active');
+                selectCharacter(gameData.characters[0].id);
+            });
+
+            document.getElementById('makeupBtn').addEventListener('click', () => {
+                mainMenu.classList.add('hidden');
+                gameContainer.classList.add('active');
+                selectCharacter(gameData.characters[0].id);
+                switchCategory('makeup');
+            });
+
+            document.getElementById('wardrobeBtn').addEventListener('click', () => {
+                mainMenu.classList.add('hidden');
+                gameContainer.classList.add('active');
+                selectCharacter(gameData.characters[0].id);
+                switchCategory('dress');
+            });
+
+            document.getElementById('settingsBtn').addEventListener('click', () => {
+                settingsModal.classList.add('active');
+            });
+
+            document.getElementById('exitBtn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to exit the game?')) {
+                    window.close();
+                }
+            });
+
+            document.getElementById('backBtn').addEventListener('click', () => {
+                gameContainer.classList.remove('active');
+                mainMenu.classList.remove('hidden');
+            });
+
+            document.getElementById('resetBtn').addEventListener('click', resetCharacter);
+
+            document.getElementById('saveBtn').addEventListener('click', saveCharacter);
+
+            closeSettings.addEventListener('click', () => {
+                settingsModal.classList.remove('active');
+            });
+
+            // Set up category buttons
+            customizationBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.dataset.category;
+                    switchCategory(category);
+                });
+            });
+        }
+
+        // Select a character
+        function selectCharacter(characterId) {
+            gameData.currentCharacter = gameData.characters.find(c => c.id === characterId);
+            
+            // Update character display
+            updateCharacterDisplay();
+            
+            // Select the first character option by default
+            const options = document.querySelectorAll('.character-option');
+            options.forEach(option => {
+                if (option.dataset.id === characterId) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Load the current category items
+            loadCategoryItems(gameData.currentCategory);
+        }
+
+        // Switch category
+        function switchCategory(category) {
+            gameData.currentCategory = category;
+            
+            // Update active button
+            customizationBtns.forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Update title
+            itemCategoryTitle.textContent = category.charAt(0).toUpperCase() + category.slice(1) + ' Options';
+            
+            // Load items
+            loadCategoryItems(category);
+        }
+
+        // Load items for a category
+        function loadCategoryItems(category) {
+            itemGrid.innerHTML = '';
+            
+            if (!gameData.currentCharacter) return;
+            
+            const items = gameData.currentCharacter[`${category}s`];
+            
+            items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'item';
+                if (gameData.selectedItems[category] === item.id) {
+                    itemElement.classList.add('selected');
+                }
+                itemElement.dataset.id = item.id;
+                
+                // Create a preview for the item
+                if (category === 'skin') {
+                    const colorPreview = document.createElement('div');
+                    colorPreview.style.width = '50px';
+                    colorPreview.style.height = '50px';
+                    colorPreview.style.backgroundColor = item.color;
+                    colorPreview.style.borderRadius = '50%';
+                    itemElement.appendChild(colorPreview);
+                } else {
+                    if (item.svg) {
+                        const img = document.createElement('img');
+                        img.src = item.svg;
+                        itemElement.appendChild(img);
+                    } else {
+                        itemElement.textContent = item.name;
+                    }
+                }
+                
+                itemElement.addEventListener('click', () => selectItem(category, item.id));
+                itemGrid.appendChild(itemElement);
+            });
+        }
+
+        // Select an item
+        function selectItem(category, itemId) {
+            gameData.selectedItems[category] = itemId;
+            
+            // Update selected item in grid
+            const items = document.querySelectorAll('.item');
+            items.forEach(item => {
+                if (item.dataset.id === itemId) {
+                    item.classList.add('selected');
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
+            
+            // Update character display
+            updateCharacterDisplay();
+        }
+
+        // Update character display
+        function updateCharacterDisplay() {
+            if (!gameData.currentCharacter) return;
+            
+            // Update base (skin)
+            const skin = gameData.currentCharacter.skins.find(s => s.id === gameData.selectedItems.skin);
+            if (skin) {
+                characterBase.src = gameData.currentCharacter.base.replace('FFDBAC', skin.color.substring(1));
+            }
+            
+            // Update hair
+            const hair = gameData.currentCharacter.hairs.find(h => h.id === gameData.selectedItems.hair);
+            characterHair.src = hair ? hair.svg : '';
+            
+            // Update dress
+            const dress = gameData.currentCharacter.dresses.find(d => d.id === gameData.selectedItems.dress);
+            characterDress.src = dress ? dress.svg : '';
+            
+            // Update accessories
+            const accessories = gameData.currentCharacter.accessories.find(a => a.id === gameData.selectedItems.accessories);
+            characterAccessories.src = accessories ? accessories.svg : '';
+            
+            // Update makeup
+            const makeup = gameData.currentCharacter.makeup.find(m => m.id === gameData.selectedItems.makeup);
+            characterMakeup.src = makeup ? makeup.svg : '';
+        }
+
+        // Reset character to defaults
+        function resetCharacter() {
+            if (confirm('Reset your princess to default settings?')) {
+                gameData.selectedItems = {
+                    skin: 'skin1',
+                    hair: 'hair1',
+                    dress: 'dress1',
+                    accessories: 'acc4',
+                    makeup: 'makeup1'
+                };
+                updateCharacterDisplay();
+                loadCategoryItems(gameData.currentCategory);
+            }
+        }
+
+        // Save character (simulated - in a real app this would save to server/local storage)
+        function saveCharacter() {
+            alert('Your princess look has been saved! (In a real game, this would save your design)');
+            // Here you would typically:
+            // 1. Capture the character display as an image
+            // 2. Save the selected items to localStorage
+            // 3. Optionally share to social media
+        }
+
+        // Initialize the game when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
